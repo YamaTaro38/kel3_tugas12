@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RO-BALTIC | Premium Roblox Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Grid -->
+    <div class="bg-grid"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">RO-BALTIC</div>
+            <button class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                CART <span class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>PREMIUM ROBLOX MARKETPLACE</h1>
+        <p>Unlock exclusive items, game passes, and premium currency with the best deals in the metaverse</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">50K+</span>
+                <span class="stat-label">Items Sold</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">99.8%</span>
+                <span class="stat-label">Success Rate</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Instant Delivery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <main class="shop-container">
+        <h2 class="section-title">FEATURED ITEMS</h2>
+        
+        <div class="items-grid">
+            {% for item in items %}
+            <div class="item-card">
+                {% if item.popular %}
+                <span class="item-popular">🔥 HOT DEAL</span>
+                {% endif %}
+                
+                <div class="item-image">
+                    <i class="fas fa-{{ 'coins' if item.category == 'currency' else 'crown' if item.category == 'gamepass' else 'gem' if item.category == 'cosmetic' else 'box' }}"></i>
+                </div>
+                
+                <h3 class="item-name">{{ item.name }}</h3>
+                <p class="item-description">{{ item.description }}</p>
+                
+                <div class="item-price">
+                    <span class="current-price">{{ item.price }}</span>
+                    <span class="original-price">{{ item.original_price }}</span>
+                    <span class="discount">{{ item.discount }}</span>
+                </div>
+                
+                <div class="item-actions">
+                    <button class="btn-buy" onclick="purchaseItem({{ item.id }})">
+                        BUY NOW
+                    </button>
+                    <button class="btn-cart" onclick="addToCart({{ item.id }})">
+                        <i class="fas fa-cart-plus"></i> CART
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2 class="section-title">DEVELOPMENT TEAM</h2>
+            <div class="team-grid">
+                {% for member in team_members %}
+                <div class="team-card">
+                    <div class="team-avatar">{{ member.avatar }}</div>
+                    <h3 class="team-name">{{ member.name }}</h3>
+                    <p class="team-nim">{{ member.nim }}</p>
+                    <p class="team-role">{{ member.role }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 RO-BALTIC Shop | Tugas 12 Cloud Computing</p>
+        <p>Deployed on Railway | Flask Application</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-roblox"></i></a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
